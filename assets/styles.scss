@@ -1056,6 +1056,78 @@ h1, h2, h3, h4, p, ul, ol {
   background: #ffffff;
 }
 
+.yt {
+  position: relative;
+  padding-top: 56.25%;
+  background: #000000;
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.yt-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.yt-thumb {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yt-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  background: rgba(13, 17, 23, 0.75);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+
+  .icon {
+    margin-left: 4px;
+  }
+}
+
+.yt-link:hover .yt-play,
+.yt-link:focus-visible .yt-play {
+  transform: scale(1.08);
+  background: #e36209;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (min-width: 768px) {
   .feature-top {
     padding: 28px 32px;
@@ -1448,5 +1520,9 @@ a.chip:hover {
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     animation: none;
+  }
+
+  .yt-play {
+    transition: none;
   }
 }

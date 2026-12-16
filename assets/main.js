@@ -49,6 +49,39 @@
 
   syncToggles();
 
+  // YouTube demo: show a light preview image and load the real player only
+  // when the visitor clicks it. Without JavaScript the link opens YouTube.
+  var ytLinks = document.querySelectorAll('[data-yt-id]');
+  for (var k = 0; k < ytLinks.length; k++) {
+    (function (link) {
+      var id = link.getAttribute('data-yt-id');
+      var thumb = link.querySelector('.yt-thumb');
+      if (thumb) {
+        var upgrade = function () {
+          var hi = new Image();
+          hi.onload = function () {
+            if (hi.naturalWidth > 480) thumb.src = hi.src;
+          };
+          hi.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+        };
+        if (thumb.complete && thumb.naturalWidth) upgrade();
+        else thumb.addEventListener('load', upgrade, { once: true });
+      }
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+        iframe.title = link.getAttribute('data-yt-title') || 'YouTube video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        link.parentNode.replaceChild(iframe, link);
+        iframe.focus();
+      });
+    })(ytLinks[k]);
+  }
+
   // Demo video: play only while it's on screen, and never for people who
   // prefer reduced motion (they keep the normal video controls instead).
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

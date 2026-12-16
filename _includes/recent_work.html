@@ -31,13 +31,23 @@
       </ul>
     </div>
 
-    {%- if featured.demo_video %}
+    {%- if featured.demo_youtube or featured.demo_video %}
     <div class="demo">
       <div class="demo-frame">
         <div class="demo-bar" aria-hidden="true">
           <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
           <span class="demo-url">{{ featured.site_url | remove: 'https://' | remove: '/' }}</span>
         </div>
+        {%- if featured.demo_youtube %}
+        {%- assign yt_title = featured.demo_title | default: 'Demo video' %}
+        <div class="yt">
+          <a class="yt-link" href="https://www.youtube.com/watch?v={{ featured.demo_youtube }}" data-yt-id="{{ featured.demo_youtube }}" data-yt-title="{{ yt_title | escape }}">
+            <img class="yt-thumb" src="https://i.ytimg.com/vi/{{ featured.demo_youtube }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="yt-play" aria-hidden="true">{% include icon.html name="play" px=30 %}</span>
+            <span class="visually-hidden">Play video: {{ yt_title }}</span>
+          </a>
+        </div>
+        {%- else %}
         <video class="demo-video" muted loop playsinline controls preload="none" data-autoplay
                poster="{{ featured.demo_poster | relative_url }}" width="1000" height="578"
                aria-label="{{ featured.demo_alt }}">
@@ -47,6 +57,7 @@
           <source src="{{ featured.demo_video | relative_url }}" type="video/mp4">
           <a href="{{ featured.demo_video | relative_url }}">{{ featured.demo_alt }}</a>
         </video>
+        {%- endif %}
       </div>
     </div>
     {%- endif %}

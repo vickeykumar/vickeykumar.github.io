@@ -47,10 +47,10 @@ featured:
     OpenREPL.
   site_url: https://openrepl.com/
   site_label: Try openrepl.com
-  demo_video: /assets/openrepl-demo.mp4
-  demo_video_webm: /assets/openrepl-demo.webm
-  demo_poster: /assets/openrepl-demo-poster.jpg
-  demo_alt: Screen recording of OpenREPL, then gorepl.com, running C, Python and Go snippets in the browser
+  # Demo video on YouTube: the ID after "v=" in the video's link.
+  # It shows a preview image and loads the YouTube player only when clicked.
+  demo_youtube: UVhfXKr1UYA
+  demo_title: OpenREPL demo
   features:
     - icon: zap
       title: Instant REPLs
