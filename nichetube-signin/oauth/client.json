@@ -1,0 +1,9 @@
+{
+  "client_id": "https://vickeykumar.github.io/nichetube-signin/oauth/client.json",
+  "client_name": "NicheTube",
+  "client_uri": "https://vickeykumar.github.io/nichetube-signin",
+  "redirect_uris": ["http://localhost:8000/connections/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
